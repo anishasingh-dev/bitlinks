@@ -34,3 +34,25 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+
+
+export default async function Page({ params }) {
+  const {shorturl} = await params
+  const client = await clientPromise;
+  const db = client.db("bitlinks")
+  const collection = db.collection("url")
+
+  const doc = await collection.findOne({ shorturl})
+  if (doc) {
+    redirect(doc.url)
+  }
+  else {
+    redirect(process.env.NEXT_PUBLIC_HOST || "/")
+  }
+
+  return <div>My Post: {url}</div>
+}
+
+
+@import "tailwindcss";
