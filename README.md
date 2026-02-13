@@ -1,58 +1,130 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# 🔗 URL Shortener Web Application
 
-## Getting Started
+A simple and fast URL Shortener web application built using **Next.js** , **Tailwind CSS** , and **MongoDB**.
+The application allows users to generate short URLs and automatically redirect them to the original long URLs.
 
-First, run the development server:
+This project uses **MongoDB** for persistent data storage and **Next.js** App Router for both frontend and backend **API** handling.
 
+---
+
+## 🚀 Features
+
+- Shorten long URLs instantly
+
+- Redirect short URLs to original links
+
+- Dynamic routing for short URLs
+
+- Server-side API handling using Next.js
+
+- Data persistence with MongoDB
+
+- Clean, responsive, and modern UI
+
+- Fast performance with Next.js App Router
+
+---
+
+## 🛠️ Tech Stack
+
+- **Framework:** Next.js (App Router)
+
+- **Styling:** Tailwind CSS
+
+- **Database:** MongoDB
+
+- **Language:** JavaScript
+
+- **Backend:** Next.js API Routes
+
+- **Runtime:** Node.js
+
+---
+
+
+## 📦 Installation & Setup
+
+### Clone the repository
 ```bash
+git clone https://github.com/anishasingh-dev/bitlinks.git
+
+#Navigate to the project directory
+cd bitlinks
+
+#Install dependencies
+npm install
+
+#Setup environment variables
+#Create a .env.local file in the root directory:
+MONGODB_URI=your_mongodb_connection_string
+NEXT_PUBLIC_BASE_URL=http://localhost:3000
+
+#Start the development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+#Open the application in your browser
+http://localhost:3000
+
 ```
+## 🔁 How It Works
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- User enters a long URL
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+- Request is sent to /api/generate
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- A unique short URL is generated
 
-## Learn More
+- URL mapping is stored in MongoDB
 
-To learn more about Next.js, take a look at the following resources:
+- Visiting the short URL redirects to the original link
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📸 Screenshots
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Home page
+![Home Page](./screenshots/homepage.png)
 
-## Deploy on Vercel
+### Shorten Page
+![Shorten page](./screenshots/shorten.png)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### After Saving
+![After Saving](./screenshots/alert.png)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-
-
-
-export default async function Page({ params }) {
-  const {shorturl} = await params
-  const client = await clientPromise;
-  const db = client.db("bitlinks")
-  const collection = db.collection("url")
-
-  const doc = await collection.findOne({ shorturl})
-  if (doc) {
-    redirect(doc.url)
-  }
-  else {
-    redirect(process.env.NEXT_PUBLIC_HOST || "/")
-  }
-
-  return <div>My Post: {url}</div>
-}
+### Saved Page
+![Saved Page](./screenshots/saved.png)
 
 
-@import "tailwindcss";
+## 🎯 Project Motivation
+
+This project was built to strengthen my understanding of:
+
+- Next.js App Router architecture
+
+- Full-stack development using a single framework
+
+- Server-side API routes
+
+- MongoDB integration
+
+- Dynamic routing and redirects
+
+- Real-world web application workflows
+
+## 🔮 Future Improvements
+
+- Custom short URL aliases
+
+- Click analytics and tracking
+
+- URL expiration feature
+
+- Authentication system
+
+- Deploy the application online
+
+## 👩‍💻 Author
+
+**Anisha**
+B.Tech Computer Science Student
+
+**Interests:**
+Data Structures & Algorithms, Web Development, Open Source, and Problem Solving

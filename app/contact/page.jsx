@@ -7,7 +7,7 @@ export default function Contact() {
           Contact Us
         </h1>
 
-        <p className="text-center mb-10 text-lg">
+        <p className="text-center mb-10 text-lg bg-cyan-50">
           Have a question, suggestion, or feedback?  
           Feel free to reach out — I’d love to hear from you.
         </p>
